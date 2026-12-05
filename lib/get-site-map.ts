@@ -1,6 +1,5 @@
 import {
   getAllPagesInSpace,
-  getBlockValue,
   getPageProperty,
   uuidToId
 } from 'notion-utils'
@@ -52,7 +51,7 @@ async function getAllPagesImpl(
         throw new Error(`Error loading page "${pageId}"`)
       }
 
-      const block = getBlockValue(recordMap.block[pageId])
+      const block = recordMap.block[pageId]?.value
       if (
         !(getPageProperty<boolean | null>('Public', block, recordMap) ?? true)
       ) {

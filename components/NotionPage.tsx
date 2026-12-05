@@ -7,7 +7,6 @@ import { type PageBlock } from 'notion-types'
 import {
   formatDate,
   getBlockTitle,
-  getBlockValue,
   getPageProperty
 } from 'notion-utils'
 import * as React from 'react'
@@ -198,7 +197,7 @@ export function NotionPage({
   }, [site, recordMap, lite])
 
   const keys = Object.keys(recordMap?.block || {})
-  const block = getBlockValue(recordMap?.block?.[keys[0]])
+  const block = recordMap?.block?.[keys[0]]?.value
 
   // const isRootPage =
   //   parsePageId(block?.id) === parsePageId(site?.rootNotionPageId)

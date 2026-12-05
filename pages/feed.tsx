@@ -3,7 +3,6 @@ import { type ExtendedRecordMap } from 'notion-types'
 import {
   getBlockParentPage,
   getBlockTitle,
-  getBlockValue,
   getPageProperty,
   idToUuid
 } from 'notion-utils'
@@ -41,7 +40,7 @@ export const getServerSideProps: GetServerSideProps = async ({ req, res }) => {
     if (!recordMap) continue
 
     const keys = Object.keys(recordMap?.block || {})
-    const block = getBlockValue(recordMap?.block?.[keys[0]])
+    const block = recordMap?.block?.[keys[0]]?.value
     if (!block) continue
 
     const parentPage = getBlockParentPage(block, recordMap)
