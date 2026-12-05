@@ -25,7 +25,7 @@ export const getStaticProps: GetStaticProps<PageProps, Params> = async (
 }
 
 export async function getStaticPaths() {
-  if (isDev) {
+  if (isDev || process.env.PREBUILD_NOTION_PAGES !== 'true') {
     return {
       paths: [],
       fallback: true

@@ -52,11 +52,7 @@ export async function resolveNotionPage(domain: string, rawPageId?: string) {
       pageId = siteMap?.canonicalPageMap[rawPageId]
 
       if (pageId) {
-        // TODO: we're not re-using the page recordMap from siteMaps because it is
-        // cached aggressively
-        // recordMap = siteMap.pageMap[pageId]
-
-        recordMap = await getPage(pageId)
+        recordMap = siteMap.pageMap[pageId] || (await getPage(pageId))
 
         if (useUriToPageIdCache) {
           try {

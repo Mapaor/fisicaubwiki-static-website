@@ -10,6 +10,7 @@ import * as config from './config'
 import { includeNotionIdInUrls } from './config'
 import { getCanonicalPageId } from './get-canonical-page-id'
 import { notion } from './notion-api'
+import { getBlockValue } from './get-block-value'
 
 const uuid = !!includeNotionIdInUrls
 
@@ -41,7 +42,8 @@ async function getAllPagesImpl(
   const pageMap = await getAllPagesInSpace(
     rootNotionPageId,
     rootNotionSpaceId,
-    getPage
+    getPage,
+    { concurrency: 1 }
   )
 
   const canonicalPageMap = Object.keys(pageMap).reduce(
@@ -51,7 +53,7 @@ async function getAllPagesImpl(
         throw new Error(`Error loading page "${pageId}"`)
       }
 
-      const block = recordMap.block[pageId]?.value
+      const block = getBlockValue(recordMap.block[pageId])
       if (
         !(getPageProperty<boolean | null>('Public', block, recordMap) ?? true)
       ) {

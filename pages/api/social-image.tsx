@@ -11,6 +11,7 @@ import {
 } from 'notion-utils'
 
 import * as libConfig from '@/lib/config'
+import { getBlockValue } from '@/lib/get-block-value'
 import interSemiBoldFont from '@/lib/fonts/inter-semibold'
 import { mapImageUrl } from '@/lib/map-image-url'
 import { notion } from '@/lib/notion-api'
@@ -178,7 +179,7 @@ export async function getNotionPageInfo({
   const recordMap = await notion.getPage(pageId)
 
   const keys = Object.keys(recordMap?.block || {})
-  const block = recordMap?.block?.[keys[0]]?.value
+  const block = getBlockValue(recordMap?.block?.[keys[0]])
 
   if (!block) {
     throw new Error('Invalid recordMap for page')
